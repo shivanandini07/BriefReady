@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefReady — From Unclear Requests to Clear Project Briefs</title>
+  <meta
+    name="description"
+    content="BriefReady is an AI-powered requirement intelligence platform that turns vague, incomplete, or contradictory client requests into clear, structured project briefs."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="BriefReady Home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/briefready-logo.png" alt="" />
+        </span>
+        <span class="brand-text">BriefReady</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm js-open-analyzer" data-preset="">
+          Get Started
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#demo" class="mobile-nav-link">Interactive Demo</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <button type="button" class="btn btn-primary btn-full js-open-analyzer" data-preset="">
+          Get Started
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            AI-Powered Requirement Intelligence
+          </div>
+
+          <h1 class="hero-title">
+            <span class="text-highlight">Clarity</span> Before<br />
+            Development.
+          </h1>
+
+          <p class="hero-description">
+            Turn vague client requests into clear, structured and actionable project briefs.
+            Identify missing requirements, resolve ambiguities and reduce unnecessary rework
+            before development begins.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg js-open-analyzer" data-preset="">
+              Analyze a Brief
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">
+              See How It Works
+            </a>
+          </div>
+
+          <div class="hero-tagline">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8.5L6.2 11.7L13 4.5" stroke="#A8C7B5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>From Unclear Requests to Clear Project Briefs.</span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D BriefReady robot -->
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="robot-stage-frame" id="robotStageFrame" role="region" aria-label="Animated BriefReady robot mascot">
+            <div class="robot-hud-top">
+              <span class="robot-hud-id">
+                <span class="robot-led" aria-hidden="true"></span>
+                BRIEFREADY // BOT
+              </span>
+              <span class="robot-hud-status">ONLINE</span>
+            </div>
+
+            <div class="robot-viewport" id="robotViewport">
+              <div class="mascot-orbit mascot-orbit-outer" aria-hidden="true"></div>
+              <div class="mascot-orbit mascot-orbit-inner" aria-hidden="true"></div>
+              <span class="mascot-spark mascot-spark-one" aria-hidden="true"></span>
+              <span class="mascot-spark mascot-spark-two" aria-hidden="true"></span>
+              <div class="robot-avatar" id="robotAvatar">
+                <img src="assets/briefready-robot.svg" alt="" />
+              </div>
+              <div class="mascot-caption">
+                <span class="mascot-caption-dot" aria-hidden="true"></span>
+                YOUR BRIEF-BUILDING SIDEKICK
+              </div>
+              <div class="robot-scene" hidden>
+                <div class="robot-rig" id="robotEngineRig" data-mode="assembled">
+                  <!-- Layer 1: Base Output Plate (Ivory) -->
+                  <div class="r-layer r-layer-base">
+                    <div class="r-plate-face">
+                      <div class="r-corner r-tl"></div>
+                      <div class="r-corner r-tr"></div>
+                      <div class="r-corner r-bl"></div>
+                      <div class="r-corner r-br"></div>
+
+                      <div class="r-layer-head">
+                        <span class="r-code">03 // OUTPUT</span>
+                        <span class="r-chip r-chip-dark">BRIEF.READY</span>
+                      </div>
+                      <div class="r-brief-rows">
+                        <div class="r-brief-row">
+                          <span class="r-sq"></span>
+                          <span class="r-bar w-80"></span>
+                        </div>
+                        <div class="r-brief-row">
+                          <span class="r-sq"></span>
+                          <span class="r-bar w-65"></span>
+                        </div>
+                        <div class="r-brief-row">
+                          <span class="r-sq"></span>
+                          <span class="r-bar w-90"></span>
+                        </div>
+                        <div class="r-brief-row">
+                          <span class="r-sq r-sq-sage"></span>
+                          <span class="r-bar r-bar-sage w-50"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Layer 2: Robotic Optical Scanner Core (Charcoal + Emerald + Sage) -->
+                  <div class="r-layer r-layer-core">
+                    <div class="r-plate-face">
+                      <div class="r-corner r-tl"></div>
+                      <div class="r-corner r-tr"></div>
+                      <div class="r-corner r-bl"></div>
+                      <div class="r-corner r-br"></div>
+
+                      <div class="r-layer-head">
+                        <span class="r-code r-code-sage">02 // CORE.SCAN</span>
+                        <span class="r-chip r-chip-sage">LOGIC.V2</span>
+                      </div>
+
+                      <div class="r-visor-housing">
+                        <svg class="r-core-svg" viewBox="0 0 260 120" fill="none" aria-hidden="true">
+                          <!-- Mechanical frame rails -->
+                          <path d="M12 20L28 8H232L248 20V100L232 112H28L12 100V20Z" stroke="#A8C7B5" stroke-opacity="0.45" stroke-width="1.2" />
+                          <path d="M12 60H44M216 60H248" stroke="#A8C7B5" stroke-opacity="0.45" stroke-width="1.2" />
+                          <!-- Center optical aperture / robotic eye -->
+                          <polygon points="130,18 164,38 164,82 130,102 96,82 96,38" fill="#155B45" fill-opacity="0.72" stroke="#A8C7B5" stroke-width="1.5" />
+                          <polygon points="130,30 152,43 152,77 130,90 108,77 108,43" fill="#26332D" stroke="#2F7D62" stroke-width="1.6" />
+                          <circle cx="130" cy="60" r="16" stroke="#A8C7B5" stroke-width="1.6" stroke-dasharray="6 4" />
+                          <circle cx="130" cy="60" r="8" fill="#A8C7B5" />
+                          <circle cx="130" cy="60" r="3" fill="#26332D" />
+                          <!-- Reticle crosshairs -->
+                          <path d="M130 10V24M130 96V110M82 60H96M164 60H178" stroke="#F7F5EE" stroke-opacity="0.7" stroke-width="1.2" />
+                          <!-- Side telemetry bars -->
+                          <rect x="26" y="34" width="28" height="5" rx="1" fill="#A8C7B5" fill-opacity="0.75" />
+                          <rect x="26" y="45" width="42" height="5" rx="1" fill="#2F7D62" />
+                          <rect x="26" y="70" width="36" height="5" rx="1" fill="#A8C7B5" fill-opacity="0.55" />
+                          <rect x="26" y="81" width="22" height="5" rx="1" fill="#F7F5EE" fill-opacity="0.75" />
+
+                          <rect x="206" y="34" width="28" height="5" rx="1" fill="#F7F5EE" fill-opacity="0.75" />
+                          <rect x="192" y="45" width="42" height="5" rx="1" fill="#A8C7B5" fill-opacity="0.65" />
+                          <rect x="198" y="70" width="36" height="5" rx="1" fill="#2F7D62" />
+                          <rect x="212" y="81" width="22" height="5" rx="1" fill="#A8C7B5" fill-opacity="0.85" />
+                        </svg>
+                        <div class="r-scan-beam" aria-hidden="true"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Layer 3: Input Sensor Cartridge (Sage) -->
+                  <div class="r-layer r-layer-top">
+                    <div class="r-plate-face">
+                      <div class="r-corner r-tl"></div>
+                      <div class="r-corner r-tr"></div>
+                      <div class="r-corner r-bl"></div>
+                      <div class="r-corner r-br"></div>
+
+                      <div class="r-layer-head">
+                        <span class="r-code">01 // INPUT</span>
+                        <span class="r-chip r-chip-ivory">RAW.TEXT</span>
+                      </div>
+                      <div class="r-input-lines">
+                        <span class="r-line r-line-flag">“modern”</span>
+                        <span class="r-line">shopping website</span>
+                        <span class="r-line r-line-flag">“payment”</span>
+                        <span class="r-line r-line-flag">“good UX”</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="robot-controls" role="group" aria-label="3D engine view modes" hidden>
+              <button type="button" class="r-mode-btn active" data-robot-mode="assembled" aria-pressed="true">
+                Assembled
+              </button>
+              <button type="button" class="r-mode-btn" data-robot-mode="exploded" aria-pressed="false">
+                Explode Layers
+              </button>
+              <button type="button" class="r-mode-btn" data-robot-mode="scanning" aria-pressed="false">
+                Run Scan
+              </button>
+            </div>
+
+            <div class="robot-telemetry" hidden>
+              <span id="robotTelemetryLeft">3-LAYER REQUIREMENT PROCESSOR</span>
+              <span id="robotTelemetryRight">MOVE CURSOR TO TILT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section section-subtle" id="problem">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="section-kicker">The Cost of Ambiguity</span>
+          <h2 class="section-title">Unclear Requirements. Costly Rework.</h2>
+          <p class="section-subtitle">
+            Most project delays begin before the first line of code or design frame is created.
+            BriefReady catches the gaps hiding inside everyday client messages.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <div class="icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h10M4 18h6" />
+                <circle cx="17.5" cy="15.5" r="3" />
+                <path d="M20 18l1.5 1.5" />
+              </svg>
+            </div>
+            <h3>Vague Client Instructions</h3>
+            <p>
+              Subjective phrases like “modern,” “clean,” or “user-friendly” mean different things
+              to every stakeholder and invite mismatched expectations.
+            </p>
+          </article>
+
+          <article class="problem-card reveal reveal-delay-1">
+            <div class="icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="3" stroke-dasharray="4 3" />
+                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8" />
+                <circle cx="12" cy="16.8" r="0.6" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Missing Project Information</h3>
+            <p>
+              Critical constraints—timelines, target users, integrations, roles, and edge cases—are
+              often left unspoken until development is already underway.
+            </p>
+          </article>
+
+          <article class="problem-card reveal reveal-delay-2">
+            <div class="icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7l10 10M17 7l-4 4M7 17l4-4" />
+                <rect x="3" y="3" width="6" height="6" rx="1.5" />
+                <rect x="15" y="15" width="6" height="6" rx="1.5" />
+              </svg>
+            </div>
+            <h3>Conflicting Requirements</h3>
+            <p>
+              Requests frequently contradict themselves—asking for minimalist simplicity alongside
+              dense enterprise features, or broad scope on a tight deadline.
+            </p>
+          </article>
+
+          <article class="problem-card reveal reveal-delay-3">
+            <div class="icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5" />
+                <path d="M20 4v4.5h-4.5" />
+                <path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5" />
+                <path d="M4 20v-4.5h4.5" />
+              </svg>
+            </div>
+            <h3>Repeated Client Follow-ups</h3>
+            <p>
+              Endless email threads and fragmented chat messages slow kickoff momentum when every
+              missing detail has to be uncovered one call at a time.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section (Bento Grid) -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Platform Capabilities</span>
+          <h2 class="section-title">Everything You Need to Build with Clarity.</h2>
+          <p class="section-subtitle">
+            Purpose-built workflows that inspect raw requirements, expose blind spots,
+            and output crisp documentation your team can execute right away.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- 1. AI Requirement Analysis (Wide) -->
+          <article class="bento-card bento-span-2 reveal">
+            <div class="bento-content">
+              <span class="bento-index">01</span>
+              <h3>AI Requirement Analysis</h3>
+              <p>
+                Breaks unstructured paragraphs, emails, and meeting notes into clearly categorized
+                functional goals, user flows, and technical constraints.
+              </p>
+            </div>
+            <div class="bento-visual visual-analysis" aria-hidden="true">
+              <div class="flow-chip flow-chip-raw">
+                <span class="mono-label">RAW INPUT</span>
+                <span>“Build an app where teams track tasks easily…”</span>
+              </div>
+              <div class="flow-connector">
+                <span class="flow-node"></span>
+              </div>
+              <div class="flow-output-stack">
+                <div class="flow-pill"><span>Goal</span> Team task tracking</div>
+                <div class="flow-pill"><span>Entity</span> Users · Tasks · Status</div>
+                <div class="flow-pill"><span>Gap</span> Permissions unspecified</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Ambiguity Detection -->
+          <article class="bento-card reveal reveal-delay-1">
+            <div class="bento-visual visual-ambiguity" aria-hidden="true">
+              <div class="amb-snippet">
+                “…needs a <mark class="hl hl-amber">fast</mark>, <mark class="hl hl-amber">intuitive</mark>
+                dashboard with <mark class="hl hl-rose">smart</mark> reports.”
+              </div>
+              <div class="amb-tags">
+                <span class="mini-tag mini-tag-amber">No metric</span>
+                <span class="mini-tag mini-tag-rose">Subjective</span>
+              </div>
+            </div>
+            <div class="bento-content">
+              <span class="bento-index">02</span>
+              <h3>Ambiguity Detection</h3>
+              <p>
+                Highlights vague adjectives, fuzzy metrics, and open-ended promises before they turn
+                into scope disputes.
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. Missing Information Detection -->
+          <article class="bento-card reveal">
+            <div class="bento-visual visual-missing" aria-hidden="true">
+              <div class="gap-row done"><span></span> Target platform</div>
+              <div class="gap-row missing"><span></span> Launch deadline</div>
+              <div class="gap-row missing"><span></span> User roles &amp; auth</div>
+              <div class="gap-row missing"><span></span> Third-party APIs</div>
+            </div>
+            <div class="bento-content">
+              <span class="bento-index">03</span>
+              <h3>Missing Information Detection</h3>
+              <p>
+                Automatically spots absent details across scope, timeline, platforms, security,
+                and acceptance criteria.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4. Contradiction Identification -->
+          <article class="bento-card reveal reveal-delay-1">
+            <div class="bento-visual visual-contradiction" aria-hidden="true">
+              <div class="conflict-card">“Keep it ultra-minimal”</div>
+              <div class="conflict-badge">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 4L11 12M11 4L5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                Conflict
+              </div>
+              <div class="conflict-card conflict-card-alt">“Show every analytics metric”</div>
+            </div>
+            <div class="bento-content">
+              <span class="bento-index">04</span>
+              <h3>Contradiction Identification</h3>
+              <p>
+                Flags competing instructions hidden across long briefs so teams resolve trade-offs
+                before committing effort.
+              </p>
+            </div>
+          </article>
+
+          <!-- 5. Smart Clarification Questions -->
+          <article class="bento-card reveal reveal-delay-2">
+            <div class="bento-visual visual-questions" aria-hidden="true">
+              <div class="mini-q-card">
+                <span class="mini-q-dot"></span>
+                <span>Which payment gateways are required at launch?</span>
+              </div>
+              <div class="mini-q-chips">
+                <span>Cards</span>
+                <span class="selected">UPI</span>
+                <span>PayPal</span>
+              </div>
+              <div class="mini-q-card muted">
+                <span class="mini-q-dot"></span>
+                <span>Should guest checkout be enabled?</span>
+              </div>
+            </div>
+            <div class="bento-content">
+              <span class="bento-index">05</span>
+              <h3>Smart Clarification Questions</h3>
+              <p>
+                Generates concise, client-ready questions tailored directly to the ambiguities found
+                in each request.
+              </p>
+            </div>
+          </article>
+
+          <!-- 6. Structured Brief Generation (Wide) -->
+          <article class="bento-card bento-span-2 reveal">
+            <div class="bento-content">
+              <span class="bento-index">06</span>
+              <h3>Structured Brief Generation</h3>
+              <p>
+                Converts raw ideas and client answers into a clean, shareable document with
+                objectives, scope, deliverables, constraints, and open decisions.
+              </p>
+            </div>
+            <div class="bento-visual visual-brief-doc" aria-hidden="true">
+              <div class="doc-sheet">
+                <div class="doc-sheet-header">
+                  <div class="doc-title-bar"></div>
+                  <span class="status-tag status-tag-green">Brief Ready</span>
+                </div>
+                <div class="doc-section-grid">
+                  <div class="doc-mini-sec">
+                    <span>01 · Overview</span>
+                    <div class="skeleton-line w-90"></div>
+                    <div class="skeleton-line w-70"></div>
+                  </div>
+                  <div class="doc-mini-sec">
+                    <span>02 · Deliverables</span>
+                    <div class="skeleton-line w-80"></div>
+                    <div class="skeleton-line w-60"></div>
+                  </div>
+                  <div class="doc-mini-sec">
+                    <span>03 · Constraints</span>
+                    <div class="skeleton-line w-75"></div>
+                    <div class="skeleton-line w-55"></div>
+                  </div>
+                  <div class="doc-mini-sec">
+                    <span>04 · Sign-off</span>
+                    <div class="skeleton-line w-85"></div>
+                    <div class="skeleton-line w-45"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. PDF Export -->
+          <article class="bento-card reveal reveal-delay-1">
+            <div class="bento-visual visual-pdf" aria-hidden="true">
+              <div class="pdf-card">
+                <span class="pdf-ext">PDF</span>
+                <div class="pdf-lines">
+                  <div class="skeleton-line w-80"></div>
+                  <div class="skeleton-line w-60"></div>
+                  <div class="skeleton-line w-75"></div>
+                </div>
+                <div class="pdf-export-btn">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Export
+                </div>
+              </div>
+            </div>
+            <div class="bento-content">
+              <span class="bento-index">07</span>
+              <h3>PDF Export</h3>
+              <p>
+                Generate clean, print-ready project briefs ready to attach to proposals, kickoff
+                decks, or client approvals.
+              </p>
+            </div>
+          </article>
+
+          <!-- 8. Project History -->
+          <article class="bento-card bento-span-3 bento-horizontal reveal">
+            <div class="bento-content">
+              <span class="bento-index">08</span>
+              <h3>Project History</h3>
+              <p>
+                Keep past analyses, revised requirements, and finalized briefs organized in one
+                workspace so nothing gets lost between client iterations.
+              </p>
+            </div>
+            <div class="bento-visual visual-history" aria-hidden="true">
+              <div class="history-row">
+                <span class="history-dot"></span>
+                <span class="history-name">E-commerce Redesign Brief</span>
+                <span class="history-tag">Draft</span>
+              </div>
+              <div class="history-row">
+                <span class="history-dot active"></span>
+                <span class="history-name">Client Booking Portal</span>
+                <span class="history-tag ready">Structured</span>
+              </div>
+              <div class="history-row">
+                <span class="history-dot"></span>
+                <span class="history-name">Analytics MVP Specification</span>
+                <span class="history-tag">In Review</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-subtle" id="how-it-works">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="section-kicker">Workflow</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">
+            Four focused steps to move from messy raw messages to a structured brief your whole
+            team agrees on.
+          </p>
+        </div>
+
+        <div class="workflow-wrapper reveal">
+          <div class="workflow-track" aria-hidden="true">
+            <div class="workflow-track-fill" id="workflowProgress"></div>
+          </div>
+
+          <div class="workflow-steps" role="tablist" aria-label="BriefReady workflow steps">
+            <button type="button" class="workflow-step active" role="tab" aria-selected="true" data-step-trigger="0">
+              <span class="step-num">01</span>
+              <span class="step-title">Paste Your Request</span>
+              <span class="step-short">Drop in emails, chat notes, or rough project ideas.</span>
+            </button>
+
+            <button type="button" class="workflow-step" role="tab" aria-selected="false" data-step-trigger="1">
+              <span class="step-num">02</span>
+              <span class="step-title">AI Analyzes Requirements</span>
+              <span class="step-short">Detects ambiguities, missing details, and conflicts.</span>
+            </button>
+
+            <button type="button" class="workflow-step" role="tab" aria-selected="false" data-step-trigger="2">
+              <span class="step-num">03</span>
+              <span class="step-title">Resolve Ambiguities</span>
+              <span class="step-short">Answer or share focused clarification questions.</span>
+            </button>
+
+            <button type="button" class="workflow-step" role="tab" aria-selected="false" data-step-trigger="3">
+              <span class="step-num">04</span>
+              <span class="step-title">Generate a Ready-to-Use Brief</span>
+              <span class="step-short">Export a structured brief built for kickoff.</span>
+            </button>
+          </div>
+
+          <div class="workflow-detail" id="workflowDetailPanel" role="tabpanel" aria-live="polite">
+            <div class="workflow-detail-copy">
+              <span class="mono-label" id="wfDetailKicker">STEP 01 · INPUT</span>
+              <h3 id="wfDetailTitle">Paste Your Request</h3>
+              <p id="wfDetailDesc">
+                Copy any client email, Slack thread, or quick voice-note summary directly into BriefReady.
+                No rigid templates or formatting required before analysis begins.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm js-open-analyzer" data-preset="ecommerce">
+                Try with Sample Request
+              </button>
+            </div>
+            <div class="workflow-detail-preview" id="wfDetailPreview">
+              <div class="wf-mock-card">
+                <div class="mono-label">PASTED MESSAGE</div>
+                <p class="wf-mock-quote">“I want a modern shopping website with a payment system and a good user experience.”</p>
+                <div class="wf-mock-footer">
+                  <span>Ready to inspect</span>
+                  <span class="wf-chip">Plain text</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-statusbar" aria-hidden="true">
+              <span class="dash-status-item">
+                <span class="finding-dot dot-amber"></span>
+                <span>Ambiguity flagged: “clean, modern”</span>
+              </span>
+              <span class="dash-status-item">
+                <span class="finding-dot dot-mint"></span>
+                <span>Brief structured for review</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demonstration Section -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="inline-badges">
+            <span class="section-kicker">Interactive Walkthrough</span>
+            <span class="sample-pill">Sample Analysis</span>
+          </div>
+          <h2 class="section-title">See BriefReady in Action.</h2>
+          <p class="section-subtitle">
+            Select any highlighted phrase in the sample request below, then pick quick answers to
+            watch the draft brief update in real time.
+          </p>
+        </div>
+
+        <div class="demo-workspace reveal">
+          <!-- Left column: Original Request + Findings -->
+          <div class="demo-pane demo-pane-left">
+            <div class="demo-pane-head">
+              <span class="mono-label">ORIGINAL CLIENT REQUEST</span>
+              <button type="button" class="link-btn" id="demoResetBtn">Reset choices</button>
+            </div>
+
+            <blockquote class="demo-request">
+              “I want a
+              <button type="button" class="demo-hl is-active" data-demo-phrase="modern">modern</button>
+              shopping website with a
+              <button type="button" class="demo-hl" data-demo-phrase="payment">payment system</button>
+              and a
+              <button type="button" class="demo-hl" data-demo-phrase="ux">good user experience</button>.”
+            </blockquote>
+
+            <div class="demo-findings-list">
+              <div class="demo-finding is-active" data-demo-finding="modern">
+                <div class="demo-finding-head">
+                  <span class="finding-dot dot-amber"></span>
+                  <strong>“Modern”</strong>
+                  <span class="mini-tag mini-tag-amber">Ambiguity</span>
+                </div>
+                <p>Design preferences are unspecified.</p>
+              </div>
+
+              <div class="demo-finding" data-demo-finding="payment">
+                <div class="demo-finding-head">
+                  <span class="finding-dot dot-mint"></span>
+                  <strong>“Payment system”</strong>
+                  <span class="mini-tag mini-tag-mint">Missing Detail</span>
+                </div>
+                <p>Payment methods are missing.</p>
+              </div>
+
+              <div class="demo-finding" data-demo-finding="ux">
+                <div class="demo-finding-head">
+                  <span class="finding-dot dot-rose"></span>
+                  <strong>“Good user experience”</strong>
+                  <span class="mini-tag mini-tag-rose">Unclear Criteria</span>
+                </div>
+                <p>Success criteria are unclear.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Generated Clarification Questions -->
+          <div class="demo-pane demo-pane-right">
+            <div class="demo-pane-head">
+              <span class="mono-label">AI-GENERATED CLARIFICATION QUESTIONS</span>
+              <span class="demo-progress-label" id="demoProgressLabel">0 of 3 answered</span>
+            </div>
+
+            <div class="demo-questions">
+              <div class="demo-q-card is-active" data-demo-q="modern">
+                <div class="demo-q-meta">Question 01 · Design Direction</div>
+                <p>What visual style best matches your brand and audience?</p>
+                <div class="demo-chip-group">
+                  <button type="button" class="demo-chip" data-q-key="modern" data-q-val="Minimal & editorial layout">Minimal &amp; editorial</button>
+                  <button type="button" class="demo-chip" data-q-key="modern" data-q-val="Bold product-first storefront">Bold product-first</button>
+                  <button type="button" class="demo-chip" data-q-key="modern" data-q-val="Warm, boutique brand look">Warm boutique</button>
+                </div>
+              </div>
+
+              <div class="demo-q-card" data-demo-q="payment">
+                <div class="demo-q-meta">Question 02 · Payment Scope</div>
+                <p>Which payment methods should checkout support at launch?</p>
+                <div class="demo-chip-group">
+                  <button type="button" class="demo-chip" data-q-key="payment" data-q-val="Credit/debit cards (Stripe)">Cards (Stripe)</button>
+                  <button type="button" class="demo-chip" data-q-key="payment" data-q-val="UPI, wallets & cards">UPI &amp; wallets</button>
+                  <button type="button" class="demo-chip" data-q-key="payment" data-q-val="Cards + Cash on Delivery">Cards + COD</button>
+                </div>
+              </div>
+
+              <div class="demo-q-card" data-demo-q="ux">
+                <div class="demo-q-meta">Question 03 · Success Criteria</div>
+                <p>Which experience outcomes matter most for shoppers?</p>
+                <div class="demo-chip-group">
+                  <button type="button" class="demo-chip" data-q-key="ux" data-q-val="Mobile-first 2-step checkout">2-step mobile checkout</button>
+                  <button type="button" class="demo-chip" data-q-key="ux" data-q-val="Fast search, filters & wishlist">Search &amp; filters</button>
+                  <button type="button" class="demo-chip" data-q-key="ux" data-q-val="Accessible WCAG AA navigation">Accessible navigation</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-statusbar" aria-hidden="true">
+              <span class="dash-status-item">
+                <span class="finding-dot dot-amber"></span>
+                <span>Ambiguity flagged: “clean, modern”</span>
+              </span>
+              <span class="dash-status-item">
+                <span class="finding-dot dot-mint"></span>
+                <span>Brief structured for review</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom Live Draft Brief Strip -->
+          <div class="demo-output-bar">
+            <div class="demo-output-content">
+              <div class="mono-label">LIVE BRIEF OUTPUT (SAMPLE PROTOTYPE)</div>
+              <p id="demoBriefOutput">
+                Select clarification answers above to resolve ambiguities and populate the structured shopping website brief.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm js-open-analyzer" data-preset="ecommerce" id="demoTryOwnBtn">
+              Try Your Own Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Audience / About Section -->
+    <section class="section section-subtle" id="about">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="section-kicker">About BriefReady · Built For Builders</span>
+          <h2 class="section-title">Designed for Anyone Turning Ideas into Real Work.</h2>
+          <p class="section-subtitle">
+            BriefReady bridges the communication gap between clients and delivery teams—helping
+            individuals and organizations align on requirements before investing build time.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <div class="audience-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
+              </svg>
+            </div>
+            <h3>Freelancers</h3>
+            <p>Scope client requests clearly, prevent unpaid scope creep, and kick off with confidence.</p>
+          </article>
+
+          <article class="audience-card reveal reveal-delay-1">
+            <div class="audience-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </div>
+            <h3>UI/UX Designers</h3>
+            <p>Uncover visual direction, user flows, and accessibility expectations before wireframing.</p>
+          </article>
+
+          <article class="audience-card reveal reveal-delay-2">
+            <div class="audience-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+              </svg>
+            </div>
+            <h3>Software Developers</h3>
+            <p>Replace vague feature wishes with structured requirements, integrations, and edge cases.</p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 17l5-5 4 4 7-8" />
+                <path d="M16 8h4v4" />
+              </svg>
+            </div>
+            <h3>Startup Teams</h3>
+            <p>Align founders, designers, and engineers quickly around crisp MVP specifications.</p>
+          </article>
+
+          <article class="audience-card reveal reveal-delay-1">
+            <div class="audience-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2.5" />
+                <path d="M8 9h8M8 13h5M8 17h3" />
+              </svg>
+            </div>
+            <h3>Project Managers</h3>
+            <p>Track open questions, eliminate conflicting instructions, and share approval-ready briefs.</p>
+          </article>
+
+          <article class="audience-card reveal reveal-delay-2">
+            <div class="audience-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10l-10-5L2 10l10 5 10-5z" />
+                <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+              </svg>
+            </div>
+            <h3>Student Project Teams</h3>
+            <p>Turn broad hackathon prompts and capstone ideas into organized, buildable project plans.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-grid-overlay" aria-hidden="true"></div>
+          <div class="cta-content">
+            <span class="cta-badge">Start with clarity</span>
+            <h2 class="cta-title">
+              Build Better Projects, Starting with Better Briefs.
+            </h2>
+            <p class="cta-subtitle">
+              Turn uncertain requirements into confident development decisions.
+            </p>
+            <button type="button" class="btn btn-mint btn-lg js-open-analyzer" data-preset="">
+              Start Analyzing
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="brand" aria-label="BriefReady Home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/briefready-logo.png" alt="" />
+            </span>
+            <span class="brand-text">BriefReady</span>
+          </a>
+          <p class="footer-tagline">From Unclear Requests to Clear Project Briefs.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#demo">Live Demo</a>
+          <a href="#about">About</a>
+          <button type="button" class="footer-link-btn js-open-analyzer" data-preset="">Analyze a Brief</button>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 BriefReady. All rights reserved.</p>
+        <p class="footer-note">Interactive prototype using local sample analysis · API-ready architecture</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Brief Analyzer Modal -->
+  <div class="modal-backdrop" id="analyzerModal" role="dialog" aria-modal="true" aria-labelledby="analyzerModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h2 id="analyzerModalTitle">Analyze a Brief</h2>
+          <span class="sample-pill">Sample Analysis Prototype</span>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-secondary btn-xs" id="historyToggleBtn" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M8 5v3l2 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            History (<span id="historyCount">0</span>)
+          </button>
+          <button type="button" class="icon-close-btn" id="closeAnalyzerBtn" aria-label="Close analyzer modal">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Local History Drawer -->
+      <div class="history-drawer" id="historyDrawer" hidden>
+        <div class="history-drawer-head">
+          <span class="mono-label">LOCAL PROJECT HISTORY (SAVED IN BROWSER)</span>
+          <button type="button" class="link-btn" id="clearHistoryBtn">Clear all</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="history-empty">No briefs analyzed yet. Run an analysis to save it here.</p>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Input View -->
+        <form id="analyzerForm" class="analyzer-form" novalidate>
+          <p class="prototype-banner">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4" />
+              <path d="M8 7.2v3.5M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>
+              <strong>Prototype Mode:</strong> Analyses run locally using structured sample logic designed to swap cleanly with a Python / AI API backend.
+            </span>
+          </p>
+
+          <div class="form-row-top">
+            <div class="form-group">
+              <label for="projectType">Project Type</label>
+              <select id="projectType" class="select-input">
+                <option value="Web Application">Web Application</option>
+                <option value="E-commerce Website">E-commerce Website</option>
+                <option value="Mobile App">Mobile App</option>
+                <option value="Marketing Website">Marketing Website</option>
+                <option value="UI/UX Design System">UI/UX Design System</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Load Sample Request</label>
+              <div class="preset-group" id="presetButtons">
+                <button type="button" class="preset-chip" data-load-preset="ecommerce">Shopping site</button>
+                <button type="button" class="preset-chip" data-load-preset="booking">Studio booking</button>
+                <button type="button" class="preset-chip" data-load-preset="dashboard">Minimal dashboard</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="briefInput">Client Request or Project Notes</label>
+            <textarea
+              id="briefInput"
+              class="textarea-input"
+              rows="5"
+              placeholder="Paste a vague client email, chat message, or project idea here..."
+            ></textarea>
+            <div class="form-error" id="analyzerError" hidden>Please enter at least a short client request to analyze.</div>
+          </div>
+
+          <div class="modal-form-footer">
+            <span class="char-hint" id="charCount">0 characters</span>
+            <button type="submit" class="btn btn-primary">
+              Run Sample Analysis
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Loading State -->
+        <div class="analyzer-loading" id="analyzerLoading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <h3>Analyzing requirements…</h3>
+          <p id="loadingStepText">Scanning for ambiguous phrases and missing specifications</p>
+        </div>
+
+        <!-- Results View -->
+        <div class="analyzer-results" id="analyzerResults" hidden>
+          <div class="results-toolbar">
+            <div class="results-tabs" role="tablist" aria-label="Analysis output views">
+              <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-modal-tab="findings">
+                Findings
+              </button>
+              <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="questions">
+                Questions
+              </button>
+              <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="brief">
+                Structured Brief
+              </button>
+            </div>
+            <button type="button" class="link-btn" id="resetAnalyzerBtn">← Analyze another</button>
+          </div>
+
+          <!-- Modal Tab 1: Findings -->
+          <div class="modal-panel-content active" role="tabpanel" data-modal-panel="findings">
+            <div class="result-card">
+              <div class="mono-label">HIGHLIGHTED REQUEST</div>
+              <div class="highlighted-output" id="resHighlightedText"></div>
+            </div>
+
+            <div class="result-columns">
+              <div class="result-card">
+                <div class="mono-label">AMBIGUITIES FLAGGED</div>
+                <ul class="analysis-list" id="resAmbiguities"></ul>
+              </div>
+              <div class="result-card">
+                <div class="mono-label">MISSING INFORMATION</div>
+                <ul class="analysis-list" id="resMissing"></ul>
+              </div>
+            </div>
+
+            <div class="result-card result-card-conflict" id="resConflictBlock" hidden>
+              <div class="mono-label">POTENTIAL CONTRADICTIONS</div>
+              <ul class="analysis-list" id="resConflicts"></ul>
+            </div>
+          </div>
+
+          <!-- Modal Tab 2: Clarification Questions -->
+          <div class="modal-panel-content" role="tabpanel" data-modal-panel="questions" hidden>
+            <p class="modal-helper-text">
+              Add optional client answers below, then click <strong>Update Structured Brief</strong> to fold them directly into the generated document.
+            </p>
+            <div class="modal-questions-list" id="resQuestionsList"></div>
+            <div class="modal-tab-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="applyAnswersBtn">
+                Update Structured Brief
+              </button>
+            </div>
+          </div>
+
+          <!-- Modal Tab 3: Structured Brief -->
+          <div class="modal-panel-content" role="tabpanel" data-modal-panel="brief" hidden>
+            <div class="brief-export-actions">
+              <button type="button" class="btn btn-secondary btn-xs" id="copyBriefBtn">Copy Brief</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="downloadBriefBtn">Download .md</button>
+              <button type="button" class="btn btn-primary btn-xs" id="printBriefBtn">Export PDF / Print</button>
+            </div>
+            <article class="structured-brief-view" id="resBriefDocument"></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
